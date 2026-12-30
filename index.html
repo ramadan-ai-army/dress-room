@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>دريس روم رمضان</title>
+<meta name="theme-color" content="#0f0d0c">
+<meta name="description" content="دريس روم رمضان — 50 طقم صيفي وشتوي، اختار اللي هتلبسه.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="دريس روم">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0f0d0c;
+    --surface:#191614;
+    --surface-2:#221d19;
+    --line:#2e2721;
+    --gold:#d8b45a;
+    --gold-dim:#8d7434;
+    --text:#f4efe6;
+    --muted:#a3968a;
+    --radius:18px;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    background:
+      radial-gradient(1200px 600px at 50% -10%, #221a12 0%, rgba(15,13,12,0) 60%),
+      var(--bg);
+    color:var(--text);
+    font-family:"Cairo", "Segoe UI", Tahoma, "Noto Naskh Arabic", sans-serif;
+    min-height:100vh;
+    padding-bottom:32px;
+  }
+  .wrap{max-width:1040px;margin:0 auto;padding:0 14px}
+
+  header{text-align:center;padding:22px 0 14px}
+  header h1{
+    margin:0;font-weight:800;font-size:clamp(22px,6vw,34px);
+    letter-spacing:.2px;
+    background:linear-gradient(180deg,#fff6e2,#d8b45a 70%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  header .rule{
+    width:54px;height:2px;margin:10px auto 8px;border-radius:2px;
+    background:linear-gradient(90deg,transparent,var(--gold),transparent);
+  }
+  header p{margin:0;color:var(--muted);font-size:13.5px}
+
+  .tabs{
+    position:sticky;top:0;z-index:20;
+    display:flex;gap:6px;padding:10px 0 12px;
+    background:linear-gradient(180deg,var(--bg) 62%,rgba(15,13,12,.86) 100%);
+    backdrop-filter:blur(6px);
+  }
+  .tab{
+    flex:1;appearance:none;border:1px solid var(--line);background:var(--surface);
+    color:var(--muted);font-family:inherit;font-size:15px;font-weight:600;
+    padding:11px 8px;border-radius:14px;cursor:pointer;transition:.18s;
+    display:flex;align-items:center;justify-content:center;gap:7px;
+  }
+  .tab .count{font-size:11.5px;font-weight:400;opacity:.75}
+  .tab[aria-selected="true"]{
+    color:#1a1409;border-color:var(--gold);
+    background:linear-gradient(180deg,#f0d183,#cfa63f);
+    box-shadow:0 6px 18px rgba(216,180,90,.18);
+  }
+  .tab[aria-selected="true"] .count{opacity:.8}
+
+  .banner{
+    display:none;align-items:flex-start;gap:10px;
+    margin:2px 0 14px;padding:12px 14px;border-radius:14px;
+    background:linear-gradient(180deg,rgba(216,180,90,.13),rgba(216,180,90,.06));
+    border:1px solid rgba(216,180,90,.35);
+    font-size:13.5px;line-height:1.7;color:#f6e9c8;
+  }
+  .banner.show{display:flex}
+  .banner .dot{
+    flex:0 0 auto;width:9px;height:9px;border-radius:50%;background:var(--gold);
+    margin-top:7px;box-shadow:0 0 0 4px rgba(216,180,90,.15);
+  }
+  .banner b{color:#fff3d6;font-weight:800}
+
+  .grid{
+    display:grid;gap:12px;
+    grid-template-columns:repeat(auto-fill,minmax(150px,1fr));
+  }
+  .card{
+    position:relative;background:var(--surface);border:1px solid var(--line);
+    border-radius:var(--radius);overflow:hidden;
+    display:flex;flex-direction:column;
+    transition:border-color .18s, box-shadow .18s, transform .18s;
+  }
+  .card.selected{
+    border-color:var(--gold);
+    box-shadow:0 0 0 1px var(--gold), 0 10px 26px rgba(216,180,90,.16);
+  }
+  .shot{position:relative;aspect-ratio:3/4;background:#000;overflow:hidden}
+  .shot img{width:100%;height:100%;object-fit:cover;display:block}
+  .num{
+    position:absolute;top:8px;inset-inline-start:8px;
+    background:rgba(12,10,9,.72);border:1px solid rgba(255,255,255,.12);
+    color:#f5e6c0;font-size:11.5px;font-weight:600;
+    padding:3px 8px;border-radius:999px;backdrop-filter:blur(4px);
+  }
+  .picked{
+    position:absolute;top:8px;inset-inline-end:8px;
+    background:linear-gradient(180deg,#f0d183,#cfa63f);color:#1a1409;
+    font-size:11px;font-weight:800;padding:3px 8px;border-radius:999px;
+  }
+  .body{padding:10px 10px 11px;display:flex;flex-direction:column;gap:2px;flex:1}
+  .name{font-size:14.5px;font-weight:600;line-height:1.35;margin:0}
+  .room{font-size:12px;color:var(--muted);margin:0 0 9px}
+  .pick{
+    margin-top:auto;appearance:none;border:1px solid var(--line);
+    background:var(--surface-2);color:var(--text);
+    font-family:inherit;font-size:13px;font-weight:600;
+    padding:9px 6px;border-radius:11px;cursor:pointer;transition:.16s;
+  }
+  .pick:active{transform:scale(.985)}
+  .card.selected .pick{
+    background:linear-gradient(180deg,#f0d183,#cfa63f);
+    color:#1a1409;border-color:var(--gold);
+  }
+  footer{text-align:center;color:#6f6459;font-size:11.5px;padding:22px 0 6px;line-height:1.9}
+  @media (min-width:560px){
+    .grid{gap:16px;grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}
+    .name{font-size:15.5px}
+  }
+  @media (min-width:900px){
+    .grid{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>دريس روم رمضان</h1>
+    <div class="rule"></div>
+    <p>٥٠ طقم — اختار اللي هتلبسه وأنا أبدأ الشغل</p>
+  </header>
+
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" data-season="summer" aria-selected="true">صيفي <span class="count">٢٥</span></button>
+    <button class="tab" role="tab" data-season="winter" aria-selected="false">شتوي <span class="count">٢٥</span></button>
+  </div>
+
+  <div class="banner" id="banner">
+    <span class="dot"></span>
+    <div id="banner-text"></div>
+  </div>
+
+  <main class="grid" id="grid" role="tabpanel"></main>
+
+  <footer>الاختيار بيتحفظ على جهازك — تقدر تغيّره في أي وقت</footer>
+</div>
+
+<script>
+const DATA = [
+  {n:1,  s:"summer", name:"قميص أبيض", room:"أوضة بيضا"},
+  {n:2,  s:"summer", name:"قميص أسود", room:"أوضة سودا"},
+  {n:3,  s:"summer", name:"بدلة كحلي", room:"مكتب فخم"},
+  {n:4,  s:"summer", name:"بيج كتان", room:"ستوديو مشرق"},
+  {n:5,  s:"summer", name:"قميص أخضر", room:"مكتبة"},
+  {n:6,  s:"summer", name:"رمادي هاي كول", room:"ستوديو خرساني"},
+  {n:7,  s:"summer", name:"قميص نبيتي", room:"أوضة كافيه"},
+  {n:8,  s:"summer", name:"قميص لبني", room:"أوضة على البحر"},
+  {n:9,  s:"summer", name:"بليزر أسود", room:"بنتهاوس ليلي"},
+  {n:10, s:"summer", name:"جاكيت زيتي", room:"تراس جنينة"},
+  {n:11, s:"summer", name:"سويتر كريمي", room:"أوضة اسكندنافية"},
+  {n:12, s:"summer", name:"قميص فحمي", room:"لوفت صناعي"},
+  {n:13, s:"summer", name:"ثوب أبيض", room:"مجلس عربي"},
+  {n:14, s:"summer", name:"قميص جينز", room:"لوفت فنان"},
+  {n:15, s:"summer", name:"بولو بيج", room:"روف على السطح"},
+  {n:16, s:"summer", name:"قميص كتان أبيض", room:"شرفة نباتات"},
+  {n:17, s:"summer", name:"تيشيرت رمادي", room:"استوديو أبيض"},
+  {n:18, s:"summer", name:"قميص أوكسفورد سماوي", room:"مكتب كلاسيك"},
+  {n:19, s:"summer", name:"قميص مقلم أزرق", room:"أوضة بحرية"},
+  {n:20, s:"summer", name:"كارديجان بيج", room:"شقة مشمسة"},
+  {n:21, s:"summer", name:"قميص زيتي قصير الكم", room:"كافيه بحديقة"},
+  {n:22, s:"summer", name:"بلوفر قطن كحلي", room:"مكتب حديث"},
+  {n:23, s:"summer", name:"قميص بنفسجي فاتح", room:"أوضة فاتحة"},
+  {n:24, s:"summer", name:"بدلة كتان بيج", room:"تراس فندق"},
+  {n:25, s:"summer", name:"قميص أبيض مطوي الأكمام", room:"استوديو رمادي"},
+  {n:26, s:"winter", name:"بالطو أسود وهاي كول", room:"كوخ ثلجي"},
+  {n:27, s:"winter", name:"بالطو صوف جملي", room:"أوضة مدفأة"},
+  {n:28, s:"winter", name:"هودي رمادي وبافر", room:"لوفت شتوي"},
+  {n:29, s:"winter", name:"سويتر كحلي وكوفية", room:"ستوديو مطر"},
+  {n:30, s:"winter", name:"جاكيت جلد بني", room:"كوخ ريفي"},
+  {n:31, s:"winter", name:"سويتر تريكو أبيض", room:"اسكندنافي شتوي"},
+  {n:32, s:"winter", name:"باركا أخضر غامق", room:"لودج جبلي"},
+  {n:33, s:"winter", name:"بليزر مخمل نبيتي", room:"سهرة شتوية"},
+  {n:34, s:"winter", name:"بلوفر صوف رملي ووشاح", room:"أوضة خشب بدفاية"},
+  {n:35, s:"winter", name:"معطف صوف رمادي", room:"شارع مطر"},
+  {n:36, s:"winter", name:"جاكيت بافر أسود", room:"محطة قطار"},
+  {n:37, s:"winter", name:"سويتر نرويجي منقوش", room:"كوخ خشب"},
+  {n:38, s:"winter", name:"كارديجان صوف أخضر", room:"مكتبة منزلية"},
+  {n:39, s:"winter", name:"بالطو كحلي طويل", room:"رصيف تلج"},
+  {n:40, s:"winter", name:"هودي بيج سميك", room:"استوديو داكن"},
+  {n:41, s:"winter", name:"جاكيت جلد أسود", room:"مقهى ليلي"},
+  {n:42, s:"winter", name:"سويتر عنق عالي بيج", room:"أوضة دافئة"},
+  {n:43, s:"winter", name:"معطف شامواه بني", room:"أوضة كلاسيك"},
+  {n:44, s:"winter", name:"سويتر كحلي بأزرار", room:"لوفت دافي"},
+  {n:45, s:"winter", name:"بالطو رمادي فاتح", room:"لوبي فندق"},
+  {n:46, s:"winter", name:"جاكيت تريكو رمادي", room:"استوديو بارد"},
+  {n:47, s:"winter", name:"سويتر نبيتي عنق دائري", room:"أوضة كافيه"},
+  {n:48, s:"winter", name:"جاكيت بافر زيتي", room:"تراس تلج"},
+  {n:49, s:"winter", name:"بلوفر صوف أزرق فاتح", room:"أوضة بيضا دافية"},
+  {n:50, s:"winter", name:"معطف صوف أسود", room:"سهرة مسرح"}
+];
+
+const KEY = "dr-pick-v2";
+const grid = document.getElementById("grid");
+const banner = document.getElementById("banner");
+const bannerText = document.getElementById("banner-text");
+const tabs = [...document.querySelectorAll(".tab")];
+let season = "summer";
+
+function readPick(){
+  try{
+    const raw = localStorage.getItem(KEY);
+    if(!raw) return null;
+    const p = JSON.parse(raw);
+    if(!p || typeof p.n !== "number") return null;
+    return p;
+  }catch(e){ return null; }
+}
+function writePick(p){
+  try{ localStorage.setItem(KEY, JSON.stringify(p)); return true; }
+  catch(e){ return false; }
+}
+function pad(n){ return n < 10 ? "0" + n : String(n); }
+
+function renderBanner(pick){
+  if(!pick){ banner.classList.remove("show"); return; }
+  const item = DATA.find(d => d.n === pick.n);
+  if(!item){ banner.classList.remove("show"); return; }
+  bannerText.innerHTML = 'اختيارك الحالي: <b>' + item.name + '</b> — ' + item.room +
+    ' <span style="opacity:.75">— تقدر تغيّره في أي وقت بدوسة على طقم تاني</span>';
+  banner.classList.add("show");
+}
+
+function render(){
+  const pick = readPick();
+  const items = DATA.filter(d => d.s === season);
+  grid.innerHTML = "";
+  const frag = document.createDocumentFragment();
+  for(const item of items){
+    const isPicked = pick && pick.n === item.n;
+    const card = document.createElement("article");
+    card.className = "card" + (isPicked ? " selected" : "");
+    card.innerHTML =
+      '<div class="shot">' +
+        '<img loading="lazy" decoding="async" width="810" height="1080" src="' + pad(item.n) + '.webp" alt="رمضان من ضهره لابس ' + item.name + ' في ' + item.room + ' وبيرسم على الورق">' +
+        '<span class="num">' + pad(item.n) + '</span>' +
+        (isPicked ? '<span class="picked">اختيارك ✓</span>' : '') +
+      '</div>' +
+      '<div class="body">' +
+        '<h2 class="name">' + item.name + '</h2>' +
+        '<p class="room">' + item.room + '</p>' +
+        '<button class="pick" type="button" data-n="' + item.n + '">' + (isPicked ? 'اختيارك ✓' : 'هلبس ده') + '</button>' +
+      '</div>';
+    frag.appendChild(card);
+  }
+  grid.appendChild(frag);
+  renderBanner(pick);
+}
+
+grid.addEventListener("click", (e) => {
+  const btn = e.target.closest(".pick");
+  if(!btn) return;
+  const n = Number(btn.dataset.n);
+  const item = DATA.find(d => d.n === n);
+  if(!item) return;
+  const ok = writePick({n:item.n, name:item.name, room:item.room, s:item.s, t:Date.now()});
+  render();
+  if(!ok){
+    banner.classList.add("show");
+    bannerText.textContent = "المتصفح رافض يحفظ الاختيار — الاختيار ظاهر دلوقتي بس مش هيفضل بعد ما تقفل الصفحة.";
+  }
+});
+
+tabs.forEach(tab => {
+  tab.addEventListener("click", () => {
+    season = tab.dataset.season;
+    tabs.forEach(t => t.setAttribute("aria-selected", String(t === tab)));
+    render();
+    window.scrollTo({top:0, behavior:"smooth"});
+  });
+});
+
+// افتح التبويب بتاع الاختيار المحفوظ
+const saved = readPick();
+if(saved && saved.s){ 
+  season = saved.s;
+  tabs.forEach(t => t.setAttribute("aria-selected", String(t.dataset.season === saved.s)));
+}
+render();
+
+if("serviceWorker" in navigator){
+  window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+}
+</script>
+</body>
+</html>
