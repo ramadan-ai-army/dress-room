@@ -432,14 +432,19 @@ shareBtn.addEventListener("click", function(e){
   const t = pickText();
   if(!t) return;
   if(navigator.share){
+    let settled = false;
     try{
       const p = navigator.share({title:"دريس روم رمضان", text:t, url:SITE});
-      if(p && p.catch){
-        p.catch(function(err){
-          if(err && err.name === "AbortError") return;
-          doCopy(t);
-        });
-      }
+      if(p && p.then){
+        p.then(function(){ settled = true; })
+         .catch(function(err){
+            settled = true;
+            if(err && err.name === "AbortError") return;
+            doCopy(t);
+         });
+      } else { settled = true; }
+      // لو شيت المشاركة مفتحش (بيحصل في بعض المتصفحات/الـwebview) انسخ النص كخطة بديلة
+      setTimeout(function(){ if(!settled){ settled = true; doCopy(t); } }, 1500);
       return;
     }catch(err){ /* fall through to copy */ }
   }
