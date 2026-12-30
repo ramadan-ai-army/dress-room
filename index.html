@@ -129,6 +129,25 @@
     color:#1a1409;border-color:var(--gold);
   }
   footer{text-align:center;color:#6f6459;font-size:11.5px;padding:22px 0 6px;line-height:1.9}
+  body.has-share{padding-bottom:104px}
+  .sharebar{
+    position:fixed;inset-inline:0;bottom:0;z-index:40;
+    display:flex;justify-content:center;
+    padding:10px 14px calc(12px + env(safe-area-inset-bottom,0px));
+    background:linear-gradient(180deg,rgba(15,13,12,0),rgba(15,13,12,.94) 45%);
+    pointer-events:none;
+  }
+  .sharebar[hidden]{display:none}
+  .share{
+    pointer-events:auto;
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    max-width:520px;width:100%;
+    background:linear-gradient(180deg,#f0d183,#cfa63f);color:#1a1409;
+    font-family:inherit;font-size:15px;font-weight:800;text-decoration:none;
+    padding:13px 18px;border-radius:14px;
+    box-shadow:0 10px 26px rgba(0,0,0,.45);
+  }
+  .share:active{transform:scale(.99)}
   @media (min-width:560px){
     .grid{gap:16px;grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}
     .name{font-size:15.5px}
@@ -159,6 +178,10 @@
   <main class="grid" id="grid" role="tabpanel"></main>
 
   <footer>الاختيار بيتحفظ على جهازك — تقدر تغيّره في أي وقت</footer>
+</div>
+
+<div class="sharebar" id="sharebar" hidden>
+  <a class="share" id="shareLink" href="#" target="_blank" rel="noopener">ابعت اختيارك</a>
 </div>
 
 <script>
@@ -216,9 +239,12 @@ const DATA = [
 ];
 
 const KEY = "dr-pick-v2";
+const SITE = "https://ramadan-ai-army.github.io/dress-room/";
 const grid = document.getElementById("grid");
 const banner = document.getElementById("banner");
 const bannerText = document.getElementById("banner-text");
+const sharebar = document.getElementById("sharebar");
+const shareLink = document.getElementById("shareLink");
 const tabs = [...document.querySelectorAll(".tab")];
 let season = "summer";
 
@@ -237,13 +263,28 @@ function writePick(p){
 }
 function pad(n){ return n < 10 ? "0" + n : String(n); }
 
+function updateShare(item){
+  if(!item){
+    sharebar.hidden = true;
+    document.body.classList.remove("has-share");
+    return;
+  }
+  const seasonAr = item.s === "winter" ? "شتوي" : "صيفي";
+  const text = "دريس روم — " + seasonAr + ": اخترت " + pad(item.n) + " — " + item.name + " (" + item.room + ")";
+  shareLink.href = "https://t.me/share/url?url=" + encodeURIComponent(SITE) + "&text=" + encodeURIComponent(text);
+  shareLink.setAttribute("data-text", text);
+  sharebar.hidden = false;
+  document.body.classList.add("has-share");
+}
+
 function renderBanner(pick){
-  if(!pick){ banner.classList.remove("show"); return; }
+  if(!pick){ banner.classList.remove("show"); updateShare(null); return; }
   const item = DATA.find(d => d.n === pick.n);
-  if(!item){ banner.classList.remove("show"); return; }
+  if(!item){ banner.classList.remove("show"); updateShare(null); return; }
   bannerText.innerHTML = 'اختيارك الحالي: <b>' + item.name + '</b> — ' + item.room +
     ' <span style="opacity:.75">— تقدر تغيّره في أي وقت بدوسة على طقم تاني</span>';
   banner.classList.add("show");
+  updateShare(item);
 }
 
 function render(){
