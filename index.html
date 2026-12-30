@@ -55,17 +55,18 @@
 
   .tabs{
     position:sticky;top:0;z-index:20;
-    display:flex;gap:6px;padding:10px 0 12px;
+    display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:10px 0 12px;
     background:linear-gradient(180deg,var(--bg) 62%,rgba(15,13,12,.86) 100%);
     backdrop-filter:blur(6px);
   }
   .tab{
     flex:1;appearance:none;border:1px solid var(--line);background:var(--surface);
-    color:var(--muted);font-family:inherit;font-size:15px;font-weight:600;
-    padding:11px 8px;border-radius:14px;cursor:pointer;transition:.18s;
+    color:var(--muted);font-family:inherit;font-size:13.5px;font-weight:700;
+    padding:10px 4px;border-radius:13px;cursor:pointer;transition:.18s;white-space:nowrap;
     display:flex;align-items:center;justify-content:center;gap:7px;
   }
-  .tab .count{font-size:11.5px;font-weight:400;opacity:.75}
+  .tab .count{font-size:11px;font-weight:400;opacity:.75}
+  @media (max-width:560px){.tabs{grid-template-columns:repeat(2,1fr)}}
   .tab[aria-selected="true"]{
     color:#1a1409;border-color:var(--gold);
     background:linear-gradient(180deg,#f0d183,#cfa63f);
@@ -194,12 +195,14 @@
   <header>
     <h1>دريس روم رمضان</h1>
     <div class="rule"></div>
-    <p>٥٠ طقم — اختار اللي هتلبسه وأنا أبدأ الشغل</p>
+    <p>١٠٠ طقم — اختار اللي هتلبسه وأنا أبدأ الشغل</p>
   </header>
 
   <div class="tabs" role="tablist">
-    <button class="tab" role="tab" data-season="summer" aria-selected="true">صيفي <span class="count">٢٥</span></button>
-    <button class="tab" role="tab" data-season="winter" aria-selected="false">شتوي <span class="count">٢٥</span></button>
+    <button class="tab" role="tab" data-season="summer" aria-selected="true">صيف أوروبي <span class="count">٢٥</span></button>
+    <button class="tab" role="tab" data-season="winter" aria-selected="false">شتوي أوروبي <span class="count">٢٥</span></button>
+    <button class="tab" role="tab" data-season="eg-summer" aria-selected="false">صيف مصري <span class="count">٢٥</span></button>
+    <button class="tab" role="tab" data-season="eg-winter" aria-selected="false">شتوي مصري <span class="count">٢٥</span></button>
   </div>
 
   <div class="banner" id="banner">
@@ -226,60 +229,114 @@
 
 <script>
 const DATA = [
-  {n:1,  s:"summer", name:"قميص أبيض", room:"أوضة بيضا"},
-  {n:2,  s:"summer", name:"قميص أسود", room:"أوضة سودا"},
-  {n:3,  s:"summer", name:"بدلة كحلي", room:"مكتب فخم"},
-  {n:4,  s:"summer", name:"بيج كتان", room:"ستوديو مشرق"},
-  {n:5,  s:"summer", name:"قميص أخضر", room:"مكتبة"},
-  {n:6,  s:"summer", name:"رمادي هاي كول", room:"ستوديو خرساني"},
-  {n:7,  s:"summer", name:"قميص نبيتي", room:"أوضة كافيه"},
-  {n:8,  s:"summer", name:"قميص لبني", room:"أوضة على البحر"},
-  {n:9,  s:"summer", name:"بليزر أسود", room:"بنتهاوس ليلي"},
-  {n:10, s:"summer", name:"جاكيت زيتي", room:"تراس جنينة"},
-  {n:11, s:"summer", name:"سويتر كريمي", room:"أوضة اسكندنافية"},
-  {n:12, s:"summer", name:"قميص فحمي", room:"لوفت صناعي"},
-  {n:13, s:"summer", name:"ثوب أبيض", room:"مجلس عربي"},
-  {n:14, s:"summer", name:"قميص جينز", room:"لوفت فنان"},
-  {n:15, s:"summer", name:"بولو بيج", room:"روف على السطح"},
-  {n:16, s:"summer", name:"قميص كتان أبيض", room:"شرفة نباتات"},
-  {n:17, s:"summer", name:"تيشيرت رمادي", room:"استوديو أبيض"},
-  {n:18, s:"summer", name:"قميص أوكسفورد سماوي", room:"مكتب كلاسيك"},
-  {n:19, s:"summer", name:"قميص مقلم أزرق", room:"أوضة بحرية"},
-  {n:20, s:"summer", name:"كارديجان بيج", room:"شقة مشمسة"},
-  {n:21, s:"summer", name:"قميص زيتي قصير الكم", room:"كافيه بحديقة"},
-  {n:22, s:"summer", name:"بلوفر قطن كحلي", room:"مكتب حديث"},
-  {n:23, s:"summer", name:"قميص بنفسجي فاتح", room:"أوضة فاتحة"},
-  {n:24, s:"summer", name:"بدلة كتان بيج", room:"تراس فندق"},
-  {n:25, s:"summer", name:"قميص أبيض مطوي الأكمام", room:"استوديو رمادي"},
-  {n:26, s:"winter", name:"بالطو أسود وهاي كول", room:"كوخ ثلجي"},
-  {n:27, s:"winter", name:"بالطو صوف جملي", room:"أوضة مدفأة"},
-  {n:28, s:"winter", name:"هودي رمادي وبافر", room:"لوفت شتوي"},
-  {n:29, s:"winter", name:"سويتر كحلي وكوفية", room:"ستوديو مطر"},
-  {n:30, s:"winter", name:"جاكيت جلد بني", room:"كوخ ريفي"},
-  {n:31, s:"winter", name:"سويتر تريكو أبيض", room:"اسكندنافي شتوي"},
-  {n:32, s:"winter", name:"باركا أخضر غامق", room:"لودج جبلي"},
-  {n:33, s:"winter", name:"بليزر مخمل نبيتي", room:"سهرة شتوية"},
-  {n:34, s:"winter", name:"بلوفر صوف رملي ووشاح", room:"أوضة خشب بدفاية"},
-  {n:35, s:"winter", name:"معطف صوف رمادي", room:"شارع مطر"},
-  {n:36, s:"winter", name:"جاكيت بافر أسود", room:"محطة قطار"},
-  {n:37, s:"winter", name:"سويتر نرويجي منقوش", room:"كوخ خشب"},
-  {n:38, s:"winter", name:"كارديجان صوف أخضر", room:"مكتبة منزلية"},
-  {n:39, s:"winter", name:"بالطو كحلي طويل", room:"رصيف تلج"},
-  {n:40, s:"winter", name:"هودي بيج سميك", room:"استوديو داكن"},
-  {n:41, s:"winter", name:"جاكيت جلد أسود", room:"مقهى ليلي"},
-  {n:42, s:"winter", name:"سويتر عنق عالي بيج", room:"أوضة دافئة"},
-  {n:43, s:"winter", name:"معطف شامواه بني", room:"أوضة كلاسيك"},
-  {n:44, s:"winter", name:"سويتر كحلي بأزرار", room:"لوفت دافي"},
-  {n:45, s:"winter", name:"بالطو رمادي فاتح", room:"لوبي فندق"},
-  {n:46, s:"winter", name:"جاكيت تريكو رمادي", room:"استوديو بارد"},
-  {n:47, s:"winter", name:"سويتر نبيتي عنق دائري", room:"أوضة كافيه"},
-  {n:48, s:"winter", name:"جاكيت بافر زيتي", room:"تراس تلج"},
-  {n:49, s:"winter", name:"بلوفر صوف أزرق فاتح", room:"أوضة بيضا دافية"},
-  {n:50, s:"winter", name:"معطف صوف أسود", room:"سهرة مسرح"}
+  {n:1, tab:"summer", name:"قميص أبيض", room:"أوضة بيضا", src:"01.webp"},
+  {n:2, tab:"summer", name:"قميص أسود", room:"أوضة سودا", src:"02.webp"},
+  {n:3, tab:"summer", name:"بدلة كحلي", room:"مكتب فخم", src:"03.webp"},
+  {n:4, tab:"summer", name:"بيج كتان", room:"ستوديو مشرق", src:"04.webp"},
+  {n:5, tab:"summer", name:"قميص أخضر", room:"مكتبة", src:"05.webp"},
+  {n:6, tab:"summer", name:"رمادي هاي كول", room:"ستوديو خرساني", src:"06.webp"},
+  {n:7, tab:"summer", name:"قميص نبيتي", room:"أوضة كافيه", src:"07.webp"},
+  {n:8, tab:"summer", name:"قميص لبني", room:"أوضة على البحر", src:"08.webp"},
+  {n:9, tab:"summer", name:"بليزر أسود", room:"بنتهاوس ليلي", src:"09.webp"},
+  {n:10, tab:"summer", name:"جاكيت زيتي", room:"تراس جنينة", src:"10.webp"},
+  {n:11, tab:"summer", name:"سويتر كريمي", room:"أوضة اسكندنافية", src:"11.webp"},
+  {n:12, tab:"summer", name:"قميص فحمي", room:"لوفت صناعي", src:"12.webp"},
+  {n:13, tab:"summer", name:"ثوب أبيض", room:"مجلس عربي", src:"13.webp"},
+  {n:14, tab:"summer", name:"قميص جينز", room:"لوفت فنان", src:"14.webp"},
+  {n:15, tab:"summer", name:"بولو بيج", room:"روف على السطح", src:"15.webp"},
+  {n:16, tab:"summer", name:"قميص كتان أبيض", room:"شرفة نباتات", src:"16.webp"},
+  {n:17, tab:"summer", name:"تيشيرت رمادي", room:"استوديو أبيض", src:"17.webp"},
+  {n:18, tab:"summer", name:"قميص أوكسفورد سماوي", room:"مكتب كلاسيك", src:"18.webp"},
+  {n:19, tab:"summer", name:"قميص مقلم أزرق", room:"أوضة بحرية", src:"19.webp"},
+  {n:20, tab:"summer", name:"كارديجان بيج", room:"شقة مشمسة", src:"20.webp"},
+  {n:21, tab:"summer", name:"قميص زيتي قصير الكم", room:"كافيه بحديقة", src:"21.webp"},
+  {n:22, tab:"summer", name:"بلوفر قطن كحلي", room:"مكتب حديث", src:"22.webp"},
+  {n:23, tab:"summer", name:"قميص بنفسجي فاتح", room:"أوضة فاتحة", src:"23.webp"},
+  {n:24, tab:"summer", name:"بدلة كتان بيج", room:"تراس فندق", src:"24.webp"},
+  {n:25, tab:"summer", name:"قميص أبيض مطوي الأكمام", room:"استوديو رمادي", src:"25.webp"},
+  {n:26, tab:"winter", name:"بالطو أسود وهاي كول", room:"كوخ ثلجي", src:"26.webp"},
+  {n:27, tab:"winter", name:"بالطو صوف جملي", room:"أوضة مدفأة", src:"27.webp"},
+  {n:28, tab:"winter", name:"هودي رمادي وبافر", room:"لوفت شتوي", src:"28.webp"},
+  {n:29, tab:"winter", name:"سويتر كحلي وكوفية", room:"ستوديو مطر", src:"29.webp"},
+  {n:30, tab:"winter", name:"جاكيت جلد بني", room:"كوخ ريفي", src:"30.webp"},
+  {n:31, tab:"winter", name:"سويتر تريكو أبيض", room:"اسكندنافي شتوي", src:"31.webp"},
+  {n:32, tab:"winter", name:"باركا أخضر غامق", room:"لودج جبلي", src:"32.webp"},
+  {n:33, tab:"winter", name:"بليزر مخمل نبيتي", room:"سهرة شتوية", src:"33.webp"},
+  {n:34, tab:"winter", name:"بلوفر صوف رملي ووشاح", room:"أوضة خشب بدفاية", src:"34.webp"},
+  {n:35, tab:"winter", name:"معطف صوف رمادي", room:"شارع مطر", src:"35.webp"},
+  {n:36, tab:"winter", name:"جاكيت بافر أسود", room:"محطة قطار", src:"36.webp"},
+  {n:37, tab:"winter", name:"سويتر نرويجي منقوش", room:"كوخ خشب", src:"37.webp"},
+  {n:38, tab:"winter", name:"كارديجان صوف أخضر", room:"مكتبة منزلية", src:"38.webp"},
+  {n:39, tab:"winter", name:"بالطو كحلي طويل", room:"رصيف تلج", src:"39.webp"},
+  {n:40, tab:"winter", name:"هودي بيج سميك", room:"استوديو داكن", src:"40.webp"},
+  {n:41, tab:"winter", name:"جاكيت جلد أسود", room:"مقهى ليلي", src:"41.webp"},
+  {n:42, tab:"winter", name:"سويتر عنق عالي بيج", room:"أوضة دافئة", src:"42.webp"},
+  {n:43, tab:"winter", name:"معطف شامواه بني", room:"أوضة كلاسيك", src:"43.webp"},
+  {n:44, tab:"winter", name:"سويتر كحلي بأزرار", room:"لوفت دافي", src:"44.webp"},
+  {n:45, tab:"winter", name:"بالطو رمادي فاتح", room:"لوبي فندق", src:"45.webp"},
+  {n:46, tab:"winter", name:"جاكيت تريكو رمادي", room:"استوديو بارد", src:"46.webp"},
+  {n:47, tab:"winter", name:"سويتر نبيتي عنق دائري", room:"أوضة كافيه", src:"47.webp"},
+  {n:48, tab:"winter", name:"جاكيت بافر زيتي", room:"تراس تلج", src:"48.webp"},
+  {n:49, tab:"winter", name:"بلوفر صوف أزرق فاتح", room:"أوضة بيضا دافية", src:"49.webp"},
+  {n:50, tab:"winter", name:"معطف صوف أسود", room:"سهرة مسرح", src:"50.webp"},
+  {n:51, tab:"eg-summer", name:"قميص أبيض", room:"صالون مصري", src:"eg01.webp"},
+  {n:52, tab:"eg-summer", name:"قميص أسود", room:"أوضة نوم دمياطي", src:"eg02.webp"},
+  {n:53, tab:"eg-summer", name:"بدلة كحلي", room:"مكتب مصري", src:"eg03.webp"},
+  {n:54, tab:"eg-summer", name:"بيج كتان", room:"شقة إسكندرية", src:"eg04.webp"},
+  {n:55, tab:"eg-summer", name:"قميص أخضر", room:"مكتبة بيت قديم", src:"eg05.webp"},
+  {n:56, tab:"eg-summer", name:"رمادي هاي كول", room:"صالة بلاط أسود وأبيض", src:"eg06.webp"},
+  {n:57, tab:"eg-summer", name:"قميص نبيتي", room:"قهوة بلدي", src:"eg07.webp"},
+  {n:58, tab:"eg-summer", name:"قميص لبني", room:"بلكونة قاهرية", src:"eg08.webp"},
+  {n:59, tab:"eg-summer", name:"بليزر أسود", room:"سطح بالليل", src:"eg09.webp"},
+  {n:60, tab:"eg-summer", name:"جاكيت زيتي", room:"تراس جنينة", src:"eg10.webp"},
+  {n:61, tab:"eg-summer", name:"سويتر كريمي", room:"أوضة على النيل", src:"eg11.webp"},
+  {n:62, tab:"eg-summer", name:"قميص فحمي", room:"شقة حديثة", src:"eg12.webp"},
+  {n:63, tab:"eg-summer", name:"ثوب أبيض", room:"مجلس عربي", src:"eg13.webp"},
+  {n:64, tab:"eg-summer", name:"قميص جينز", room:"أوضة رسّام", src:"eg14.webp"},
+  {n:65, tab:"eg-summer", name:"بولو بيج", room:"روف على السطح", src:"eg15.webp"},
+  {n:66, tab:"eg-summer", name:"قميص كتان أبيض", room:"شرفة نباتات", src:"eg16.webp"},
+  {n:67, tab:"eg-summer", name:"تيشيرت رمادي", room:"أوضة بيضا فاتحة", src:"eg17.webp"},
+  {n:68, tab:"eg-summer", name:"قميص أوكسفورد سماوي", room:"بيت ريفي في الدلتا", src:"eg18.webp"},
+  {n:69, tab:"eg-summer", name:"قميص مقلم أزرق", room:"أوضة على البحر", src:"eg19.webp"},
+  {n:70, tab:"eg-summer", name:"كارديجان بيج", room:"شقة مشمسة", src:"eg20.webp"},
+  {n:71, tab:"eg-summer", name:"قميص زيتي قصير الكم", room:"كافيه بحديقة", src:"eg21.webp"},
+  {n:72, tab:"eg-summer", name:"بلوفر قطن كحلي", room:"مكتب حديث", src:"eg22.webp"},
+  {n:73, tab:"eg-summer", name:"قميص بنفسجي فاتح", room:"أوضة فاتحة", src:"eg23.webp"},
+  {n:74, tab:"eg-summer", name:"بدلة كتان بيج", room:"تراس فندق قديم", src:"eg24.webp"},
+  {n:75, tab:"eg-summer", name:"قميص أبيض مطوي الأكمام", room:"استوديو رمادي", src:"eg25.webp"},
+  {n:76, tab:"eg-winter", name:"بالطو أسود وهاي كول", room:"صالون مصري", src:"eg01.webp"},
+  {n:77, tab:"eg-winter", name:"بالطو صوف جملي", room:"أوضة نوم دمياطي", src:"eg02.webp"},
+  {n:78, tab:"eg-winter", name:"هودي رمادي وبافر", room:"مكتب مصري", src:"eg03.webp"},
+  {n:79, tab:"eg-winter", name:"سويتر كحلي وكوفية", room:"شقة إسكندرية", src:"eg04.webp"},
+  {n:80, tab:"eg-winter", name:"جاكيت جلد بني", room:"مكتبة بيت قديم", src:"eg05.webp"},
+  {n:81, tab:"eg-winter", name:"سويتر تريكو أبيض", room:"صالة بلاط أسود وأبيض", src:"eg06.webp"},
+  {n:82, tab:"eg-winter", name:"باركا أخضر غامق", room:"قهوة بلدي", src:"eg07.webp"},
+  {n:83, tab:"eg-winter", name:"بليزر مخمل نبيتي", room:"بلكونة قاهرية", src:"eg08.webp"},
+  {n:84, tab:"eg-winter", name:"بلوفر صوف رملي ووشاح", room:"سطح بالليل", src:"eg09.webp"},
+  {n:85, tab:"eg-winter", name:"معطف صوف رمادي", room:"تراس جنينة", src:"eg10.webp"},
+  {n:86, tab:"eg-winter", name:"جاكيت بافر أسود", room:"أوضة على النيل", src:"eg11.webp"},
+  {n:87, tab:"eg-winter", name:"سويتر نرويجي منقوش", room:"شقة حديثة", src:"eg12.webp"},
+  {n:88, tab:"eg-winter", name:"كارديجان صوف أخضر", room:"مجلس عربي", src:"eg13.webp"},
+  {n:89, tab:"eg-winter", name:"بالطو كحلي طويل", room:"أوضة رسّام", src:"eg14.webp"},
+  {n:90, tab:"eg-winter", name:"هودي بيج سميك", room:"روف على السطح", src:"eg15.webp"},
+  {n:91, tab:"eg-winter", name:"جاكيت جلد أسود", room:"شرفة نباتات", src:"eg16.webp"},
+  {n:92, tab:"eg-winter", name:"سويتر عنق عالي بيج", room:"أوضة بيضا فاتحة", src:"eg17.webp"},
+  {n:93, tab:"eg-winter", name:"معطف شامواه بني", room:"بيت ريفي في الدلتا", src:"eg18.webp"},
+  {n:94, tab:"eg-winter", name:"سويتر كحلي بأزرار", room:"أوضة على البحر", src:"eg19.webp"},
+  {n:95, tab:"eg-winter", name:"بالطو رمادي فاتح", room:"شقة مشمسة", src:"eg20.webp"},
+  {n:96, tab:"eg-winter", name:"جاكيت تريكو رمادي", room:"كافيه بحديقة", src:"eg21.webp"},
+  {n:97, tab:"eg-winter", name:"سويتر نبيتي عنق دائري", room:"مكتب حديث", src:"eg22.webp"},
+  {n:98, tab:"eg-winter", name:"جاكيت بافر زيتي", room:"أوضة فاتحة", src:"eg23.webp"},
+  {n:99, tab:"eg-winter", name:"بلوفر صوف أزرق فاتح", room:"تراس فندق قديم", src:"eg24.webp"},
+  {n:100, tab:"eg-winter", name:"معطف صوف أسود", room:"استوديو رمادي", src:"eg25.webp"}
 ];
 
-const KEY = "dr-pick-v2";
+const KEY = "dr-pick-v3";
+const OLD_KEY = "dr-pick-v2";
 const SITE = "https://ramadan-ai-army.github.io/dress-room/";
+const W3F_KEY = "6cc92f4b-2685-48a6-84d6-8c53a7d374ca";
+const TAB_AR = {"summer":"صيف أوروبي","winter":"شتوي أوروبي","eg-summer":"صيف مصري","eg-winter":"شتوي مصري"};
+
 const grid = document.getElementById("grid");
 const banner = document.getElementById("banner");
 const bannerText = document.getElementById("banner-text");
@@ -290,64 +347,71 @@ const copyBtn = document.getElementById("copyBtn");
 const toastEl = document.getElementById("toast");
 const fallbackBox = document.getElementById("fallbackBox");
 const fallbackInput = document.getElementById("fallbackInput");
-const isTelegram = /Telegram/i.test(navigator.userAgent || "");
+const tabs = [...document.querySelectorAll(".tab")];
+let season = "summer";
 let toastTimer = null;
+
+function pad(n){ return n < 10 ? "0" + n : String(n); }
+
 function toast(msg){
   toastEl.textContent = msg;
   toastEl.classList.add("show");
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2800);
+  toastTimer = setTimeout(function(){ toastEl.classList.remove("show"); }, 2800);
 }
-function pickText(){ return shareLink.getAttribute("data-text") || ""; }
-function copyFallback(t){
-  try{
-    fallbackInput.value = t;
-    fallbackBox.hidden = false;
-    fallbackInput.focus();
-    fallbackInput.select();
-    if(fallbackInput.setSelectionRange) fallbackInput.setSelectionRange(0, t.length);
-    return true;
-  }catch(e){ return false; }
-}
-async function copyPick(){
-  const t = pickText();
-  if(!t) return;
-  let ok = false;
-  if(navigator.clipboard && navigator.clipboard.writeText){
-    try{ await navigator.clipboard.writeText(t); ok = true; }catch(e){ ok = false; }
-  }
-  if(!ok){
-    try{
-      const ta = document.createElement("textarea");
-      ta.value = t; ta.setAttribute("readonly", "");
-      ta.style.position = "fixed"; ta.style.top = "-1000px"; ta.style.opacity = "0";
-      document.body.appendChild(ta);
-      ta.select(); ta.setSelectionRange(0, t.length);
-      ok = document.execCommand("copy");
-      document.body.removeChild(ta);
-    }catch(e){ ok = false; }
-  }
-  if(ok){ fallbackBox.hidden = true; toast("اتنسخ ✓ — الصقه في الشات"); }
-  else if(copyFallback(t)){ toast("انسخ النص اللي تحت"); }
-  else { toast("معرفتش أنسخ — افتح الصفحة في كروم"); }
-}
-const tabs = [...document.querySelectorAll(".tab")];
-let season = "summer";
 
-function readPick(){
+function readPicks(){
   try{
     const raw = localStorage.getItem(KEY);
-    if(!raw) return null;
-    const p = JSON.parse(raw);
-    if(!p || typeof p.n !== "number") return null;
-    return p;
-  }catch(e){ return null; }
+    if(raw){
+      const o = JSON.parse(raw);
+      if(o && typeof o === "object") return o;
+    }
+  }catch(e){}
+  try{
+    const raw2 = localStorage.getItem(OLD_KEY);
+    if(raw2){
+      const p = JSON.parse(raw2);
+      if(p && typeof p.n === "number"){
+        const it = DATA.find(function(d){ return d.n === p.n; });
+        if(it){ const o = {}; o[it.tab] = {n: it.n, t: Date.now()}; return o; }
+      }
+    }
+  }catch(e){}
+  return {};
 }
-function writePick(p){
-  try{ localStorage.setItem(KEY, JSON.stringify(p)); return true; }
+function writePicks(o){
+  try{ localStorage.setItem(KEY, JSON.stringify(o)); return true; }
   catch(e){ return false; }
 }
-function pad(n){ return n < 10 ? "0" + n : String(n); }
+function currentPick(){
+  const picks = readPicks();
+  const p = picks[season];
+  if(!p) return null;
+  const it = DATA.find(function(d){ return d.n === p.n; });
+  return it || null;
+}
+function sendPick(item){
+  try{
+    const ctrl = (typeof AbortController !== "undefined") ? new AbortController() : null;
+    if(ctrl) setTimeout(function(){ try{ ctrl.abort(); }catch(e){} }, 6000);
+    const body = {
+      access_key: W3F_KEY,
+      subject: "دريس روم — اختيار " + pad(item.n) + " " + item.name,
+      from_name: "دريس روم رمضان",
+      "الطقم": pad(item.n) + " — " + item.name,
+      "الموسم": TAB_AR[item.tab] || "",
+      "الأوضة": item.room,
+      "الوقت": new Date().toLocaleString("ar-EG", {timeZone:"Africa/Cairo"})
+    };
+    fetch("https://api.web3forms.com/submit", {
+      method: "POST",
+      headers: {"Content-Type":"application/json","Accept":"application/json"},
+      body: JSON.stringify(body),
+      signal: ctrl ? ctrl.signal : undefined
+    }).catch(function(){});
+  }catch(e){}
+}
 
 function updateShare(item){
   if(!item){
@@ -355,18 +419,19 @@ function updateShare(item){
     document.body.classList.remove("has-share");
     return;
   }
-  const seasonAr = item.s === "winter" ? "شتوي" : "صيفي";
-  const text = "دريس روم — " + seasonAr + ": اخترت " + pad(item.n) + " — " + item.name + " (" + item.room + ")";
+  const text = "دريس روم — " + (TAB_AR[item.tab] || "") + ": اخترت " + pad(item.n) + " — " + item.name + " (" + item.room + ")";
   shareLink.href = "https://t.me/share/url?url=" + encodeURIComponent(SITE) + "&text=" + encodeURIComponent(text);
   shareLink.setAttribute("data-text", text);
   sharebar.hidden = false;
   document.body.classList.add("has-share");
 }
 
-function renderBanner(pick){
-  if(!pick){ banner.classList.remove("show"); updateShare(null); return; }
-  const item = DATA.find(d => d.n === pick.n);
-  if(!item){ banner.classList.remove("show"); updateShare(null); return; }
+function renderBanner(item){
+  if(!item){
+    banner.classList.remove("show");
+    updateShare(null);
+    return;
+  }
   bannerText.innerHTML = 'اختيارك الحالي: <b>' + item.name + '</b> — ' + item.room +
     ' <span style="opacity:.75">— تقدر تغيّره في أي وقت بدوسة على طقم تاني</span>';
   banner.classList.add("show");
@@ -374,17 +439,18 @@ function renderBanner(pick){
 }
 
 function render(){
-  const pick = readPick();
-  const items = DATA.filter(d => d.s === season);
+  const picks = readPicks();
+  const picked = picks[season] ? picks[season].n : null;
+  const items = DATA.filter(function(d){ return d.tab === season; });
   grid.innerHTML = "";
   const frag = document.createDocumentFragment();
   for(const item of items){
-    const isPicked = pick && pick.n === item.n;
+    const isPicked = picked === item.n;
     const card = document.createElement("article");
     card.className = "card" + (isPicked ? " selected" : "");
     card.innerHTML =
       '<div class="shot">' +
-        '<img loading="lazy" decoding="async" width="810" height="1080" src="' + pad(item.n) + '.webp" alt="رمضان من ضهره لابس ' + item.name + ' في ' + item.room + ' وبيرسم على الورق">' +
+        '<img loading="lazy" decoding="async" width="810" height="1080" src="' + item.src + '" alt="رمضان من ضهره لابس ' + item.name + ' في ' + item.room + ' وبيرسم على الورق">' +
         '<span class="num">' + pad(item.n) + '</span>' +
         (isPicked ? '<span class="picked">اختيارك ✓</span>' : '') +
       '</div>' +
@@ -396,16 +462,19 @@ function render(){
     frag.appendChild(card);
   }
   grid.appendChild(frag);
-  renderBanner(pick);
+  renderBanner(currentPick());
 }
 
-grid.addEventListener("click", (e) => {
+grid.addEventListener("click", function(e){
   const btn = e.target.closest(".pick");
   if(!btn) return;
   const n = Number(btn.dataset.n);
-  const item = DATA.find(d => d.n === n);
+  const item = DATA.find(function(d){ return d.n === n; });
   if(!item) return;
-  const ok = writePick({n:item.n, name:item.name, room:item.room, s:item.s, t:Date.now()});
+  const picks = readPicks();
+  picks[item.tab] = {n: item.n, t: Date.now()};
+  const ok = writePicks(picks);
+  sendPick(item);
   render();
   if(!ok){
     banner.classList.add("show");
@@ -413,9 +482,28 @@ grid.addEventListener("click", (e) => {
   }
 });
 
+tabs.forEach(function(tab){
+  tab.addEventListener("click", function(){
+    season = tab.dataset.season;
+    tabs.forEach(function(t){ t.setAttribute("aria-selected", String(t === tab)); });
+    render();
+    window.scrollTo({top:0, behavior:"smooth"});
+  });
+});
+
+function pickText(){ return shareLink.getAttribute("data-text") || ""; }
+function copyFallback(t){
+  try{
+    fallbackInput.value = t;
+    fallbackBox.hidden = false;
+    fallbackInput.focus();
+    fallbackInput.select();
+    if(fallbackInput.setSelectionRange) fallbackInput.setSelectionRange(0, t.length);
+    return true;
+  }catch(e){ return false; }
+}
 function doCopy(t){
   if(!t) return;
-  let ok = false;
   try{
     if(navigator.clipboard && navigator.clipboard.writeText){
       navigator.clipboard.writeText(t).then(function(){ toast("اتنسخ ✓ — الصقه في تيليجرام"); })
@@ -426,7 +514,6 @@ function doCopy(t){
   if(copyFallback(t)) toast("انسخ النص اللي تحت"); else toast("معرفتش أنسخ — افتح الصفحة في كروم");
 }
 
-// الزرار الأساسي: شيت المشاركة الأصلي (Web Share API) — لازم يتنادى جوّه اللمسة نفسها
 shareBtn.addEventListener("click", function(e){
   e.preventDefault();
   const t = pickText();
@@ -443,15 +530,16 @@ shareBtn.addEventListener("click", function(e){
             doCopy(t);
          });
       } else { settled = true; }
-      // لو شيت المشاركة مفتحش (بيحصل في بعض المتصفحات/الـwebview) انسخ النص كخطة بديلة
       setTimeout(function(){ if(!settled){ settled = true; doCopy(t); } }, 1500);
       return;
-    }catch(err){ /* fall through to copy */ }
+    }catch(err){}
   }
   doCopy(t);
 });
 
 copyBtn.addEventListener("click", function(e){ e.preventDefault(); doCopy(pickText()); });
+
+const isTelegram = /Telegram/i.test(navigator.userAgent || "");
 shareLink.addEventListener("click", function(e){
   if(isTelegram){
     e.preventDefault();
@@ -459,26 +547,17 @@ shareLink.addEventListener("click", function(e){
   }
 });
 
-tabs.forEach(tab => {
-  tab.addEventListener("click", () => {
-    season = tab.dataset.season;
-    tabs.forEach(t => t.setAttribute("aria-selected", String(t === tab)));
-    render();
-    window.scrollTo({top:0, behavior:"smooth"});
+// افتح التبويب بتاع الاختيار المحفوظ (الأحدث)
+(function(){
+  const picks = readPicks();
+  let best = null;
+  Object.keys(picks).forEach(function(k){
+    if(TAB_AR[k] && picks[k] && (!best || (picks[k].t || 0) > (picks[best].t || 0))) best = k;
   });
-});
-
-// افتح التبويب بتاع الاختيار المحفوظ
-const saved = readPick();
-if(saved && saved.s){ 
-  season = saved.s;
-  tabs.forEach(t => t.setAttribute("aria-selected", String(t.dataset.season === saved.s)));
-}
-render();
-
-if("serviceWorker" in navigator){
-  window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
-}
+  if(best) season = best;
+  tabs.forEach(function(t){ t.setAttribute("aria-selected", String(t.dataset.season === season)); });
+  render();
+})();
 </script>
 </body>
 </html>
