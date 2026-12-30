@@ -132,22 +132,50 @@
   body.has-share{padding-bottom:104px}
   .sharebar{
     position:fixed;inset-inline:0;bottom:0;z-index:40;
-    display:flex;justify-content:center;
+    display:flex;justify-content:center;gap:10px;
     padding:10px 14px calc(12px + env(safe-area-inset-bottom,0px));
     background:linear-gradient(180deg,rgba(15,13,12,0),rgba(15,13,12,.94) 45%);
     pointer-events:none;
   }
   .sharebar[hidden]{display:none}
   .share{
-    pointer-events:auto;
+    pointer-events:auto;-webkit-tap-highlight-color:rgba(0,0,0,0);
+    touch-action:manipulation;cursor:pointer;
     display:inline-flex;align-items:center;justify-content:center;gap:8px;
-    max-width:520px;width:100%;
-    background:linear-gradient(180deg,#f0d183,#cfa63f);color:#1a1409;
+    width:100%;max-width:300px;min-height:50px;
     font-family:inherit;font-size:15px;font-weight:800;text-decoration:none;
-    padding:13px 18px;border-radius:14px;
+    padding:13px 16px;border-radius:14px;border:1px solid transparent;
+    background:linear-gradient(180deg,#f0d183,#cfa63f);color:#1a1409;
     box-shadow:0 10px 26px rgba(0,0,0,.45);
   }
   .share:active{transform:scale(.99)}
+  .share.ghost{
+    background:rgba(255,255,255,.07);color:#f0e2c4;
+    border-color:rgba(240,209,131,.45);box-shadow:none;
+    font-weight:700;max-width:220px;
+  }
+  .toast{
+    position:fixed;left:50%;z-index:60;pointer-events:none;
+    bottom:calc(94px + env(safe-area-inset-bottom,0px));
+    transform:translateX(-50%) translateY(10px);
+    background:#1d1a17;color:#f5e6c0;border:1px solid rgba(216,180,90,.45);
+    padding:11px 16px;border-radius:12px;font-size:13.5px;font-weight:600;
+    max-width:88vw;text-align:center;line-height:1.6;
+    opacity:0;transition:opacity .18s, transform .18s;
+    box-shadow:0 8px 24px rgba(0,0,0,.5);
+  }
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  .fallback{
+    position:fixed;inset-inline:14px;z-index:61;
+    bottom:calc(100px + env(safe-area-inset-bottom,0px));
+    display:flex;justify-content:center;
+  }
+  .fallback[hidden]{display:none}
+  .fallback input{
+    width:100%;max-width:520px;font-family:inherit;font-size:13px;
+    padding:11px 12px;border-radius:11px;text-align:center;
+    border:1px solid var(--gold);background:#1d1a17;color:#f5e6c0;
+  }
   @media (min-width:560px){
     .grid{gap:16px;grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}
     .name{font-size:15.5px}
@@ -181,8 +209,11 @@
 </div>
 
 <div class="sharebar" id="sharebar" hidden>
-  <a class="share" id="shareLink" href="#" target="_blank" rel="noopener">ابعت اختيارك</a>
+  <button class="share primary" id="copyBtn" type="button">انسخ اختيارك</button>
+  <a class="share ghost" id="shareLink" href="#" target="_blank" rel="noopener">تيليجرام</a>
 </div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="fallback" id="fallbackBox" hidden><input id="fallbackInput" type="text" readonly aria-label="نص الاختيار"></div>
 
 <script>
 const DATA = [
@@ -245,6 +276,51 @@ const banner = document.getElementById("banner");
 const bannerText = document.getElementById("banner-text");
 const sharebar = document.getElementById("sharebar");
 const shareLink = document.getElementById("shareLink");
+const copyBtn = document.getElementById("copyBtn");
+const toastEl = document.getElementById("toast");
+const fallbackBox = document.getElementById("fallbackBox");
+const fallbackInput = document.getElementById("fallbackInput");
+const isTelegram = /Telegram/i.test(navigator.userAgent || "");
+let toastTimer = null;
+function toast(msg){
+  toastEl.textContent = msg;
+  toastEl.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2800);
+}
+function pickText(){ return shareLink.getAttribute("data-text") || ""; }
+function copyFallback(t){
+  try{
+    fallbackInput.value = t;
+    fallbackBox.hidden = false;
+    fallbackInput.focus();
+    fallbackInput.select();
+    if(fallbackInput.setSelectionRange) fallbackInput.setSelectionRange(0, t.length);
+    return true;
+  }catch(e){ return false; }
+}
+async function copyPick(){
+  const t = pickText();
+  if(!t) return;
+  let ok = false;
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    try{ await navigator.clipboard.writeText(t); ok = true; }catch(e){ ok = false; }
+  }
+  if(!ok){
+    try{
+      const ta = document.createElement("textarea");
+      ta.value = t; ta.setAttribute("readonly", "");
+      ta.style.position = "fixed"; ta.style.top = "-1000px"; ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select(); ta.setSelectionRange(0, t.length);
+      ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+    }catch(e){ ok = false; }
+  }
+  if(ok){ fallbackBox.hidden = true; toast("اتنسخ ✓ — الصقه في الشات"); }
+  else if(copyFallback(t)){ toast("انسخ النص اللي تحت"); }
+  else { toast("معرفتش أنسخ — افتح الصفحة في كروم"); }
+}
 const tabs = [...document.querySelectorAll(".tab")];
 let season = "summer";
 
@@ -324,6 +400,14 @@ grid.addEventListener("click", (e) => {
   if(!ok){
     banner.classList.add("show");
     bannerText.textContent = "المتصفح رافض يحفظ الاختيار — الاختيار ظاهر دلوقتي بس مش هيفضل بعد ما تقفل الصفحة.";
+  }
+});
+
+copyBtn.addEventListener("click", function(e){ e.preventDefault(); copyPick(); });
+shareLink.addEventListener("click", function(e){
+  if(isTelegram){
+    e.preventDefault();
+    toast("الشير مش شغال جوه تيليجرام — دوس «انسخ اختيارك» والصق النص في الشات");
   }
 });
 
